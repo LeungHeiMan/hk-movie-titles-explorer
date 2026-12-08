@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hong Kong Western Film Title Translations (1950–2025) | Corpus Explorer</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="badge-era">1950 – 2025 · 550 TITLES</span>
+        <h1 data-i18n="siteTitle">Hong Kong Western Film Title Translations</h1>
+        <p class="subtitle" data-i18n="siteSubtitle">
+          A diachronic corpus explorer of 550 Western film titles localized in Hong Kong across 75 years
+        </p>
+      </div>
+      <div class="header-controls">
+        <div class="lang-toggle" role="group" aria-label="Language Switch">
+          <button id="btn-lang-en" class="lang-btn active" data-lang="en">EN</button>
+          <button id="btn-lang-zh" class="lang-btn" data-lang="zh">繁中</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero KPIs -->
+    <section class="kpi-grid" aria-label="Key Corpus Metrics">
+      <div class="kpi-card">
+        <div class="kpi-value">550</div>
+        <div class="kpi-label" data-i18n="kpiTotal">Total Corpus Entries (500 Archive + 50 Famous)</div>
+      </div>
+      <div class="kpi-card accent-crimson">
+        <div class="kpi-value">70.5%</div>
+        <div class="kpi-label" data-i18n="kpiAdapt">Adaptation / Free Translation (388 Titles)</div>
+      </div>
+      <div class="kpi-card accent-gold">
+        <div class="kpi-value">1.4% → 37.7%</div>
+        <div class="kpi-label" data-i18n="kpiHybrid">Hybrid Title Surge (1950s vs. 2000s–2010s Peak)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">61</div>
+        <div class="kpi-label" data-i18n="kpiChecked">Human-Verified Entries (Incl. All 50 Famous)</div>
+      </div>
+    </section>
+
+    <!-- Four perspectives: public, research users, origins, and method reflection -->
+    <section class="panel audience-panel">
+      <div class="panel-header">
+        <h2 data-i18n="audienceHeading">Explore by Perspective</h2>
+        <div class="tab-group" role="tablist" aria-label="Perspective">
+          <button id="tab-public" class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="audience-content" data-audience="public" data-i18n="tabPublic">Film Fans & General Public</button>
+          <button id="tab-translator" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="audience-content" data-audience="translator" data-i18n="tabTranslator">Translators & Researchers</button>
+          <button id="tab-origins" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="audience-content" data-audience="origins" data-i18n="tabOrigins">Research Origins</button>
+          <button id="tab-method" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="audience-content" data-audience="method" data-i18n="tabMethod">Methodological Reflection</button>
+        </div>
+      </div>
+      <div id="audience-content" class="audience-body" role="tabpanel" aria-labelledby="tab-public" aria-live="polite"></div>
+    </section>
+
+    <!-- Four-Strategy Codebook -->
+    <section class="panel codebook-panel">
+      <div class="panel-header">
+        <h2 data-i18n="codebookHeading">Four-Category Translation Codebook</h2>
+        <span class="panel-hint" data-i18n="codebookHint">Click any strategy card to filter the corpus below</span>
+      </div>
+      <div class="codebook-grid" id="codebook-grid"></div>
+    </section>
+
+    <!-- Three Interactive D3.js Visualizations -->
+    <section class="viz-section">
+      <div class="section-title-row">
+        <h2 data-i18n="vizHeading">Interactive Corpus Visualizations</h2>
+        <button id="btn-reset-filters" class="btn-secondary" data-i18n="resetFilters">Reset All Filters</button>
+      </div>
+
+      <div class="viz-grid">
+        <!-- Chart 1 -->
+        <article class="panel viz-card viz-wide">
+          <div class="viz-header">
+            <div>
+              <h3 data-i18n="chart1Title">1. Strategy Evolution Across Decades (1950s–2020s)</h3>
+              <p class="viz-desc" data-i18n="chart1Desc">Percentage share of each translation strategy by decade. Click a decade bar to filter the explorer table.</p>
+            </div>
+            <div class="chart-mode-toggle">
+              <button id="btn-mode-pct" class="mini-btn active" data-i18n="modePct">% Share</button>
+              <button id="btn-mode-cnt" class="mini-btn" data-i18n="modeCnt">Count</button>
+            </div>
+          </div>
+          <div id="chart-decades" class="chart-container"></div>
+          <div id="legend-decades" class="chart-legend"></div>
+        </article>
+
+        <!-- Chart 2 -->
+        <article class="panel viz-card">
+          <div class="viz-header">
+            <div>
+              <h3 data-i18n="chart2Title">2. Archive Sample (1–500) vs. Famous Classics (501–550)</h3>
+              <p class="viz-desc" data-i18n="chart2Desc">Comparing strategy proportions between the 500-title baseline and 50 iconic releases.</p>
+            </div>
+          </div>
+          <div id="chart-famous" class="chart-container"></div>
+        </article>
+
+        <!-- Chart 3 -->
+        <article class="panel viz-card">
+          <div class="viz-header">
+            <div>
+              <h3 data-i18n="chart3Title">3. Chinese Character Length & Script Mix by Strategy</h3>
+              <p class="viz-desc" data-i18n="chart3Desc">Distribution of HK title length (CJK characters) across the 4 strategies. Click a dot to inspect that film.</p>
+            </div>
+          </div>
+          <div id="chart-length" class="chart-container"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Corpus Explorer: Search & Multi-Filter -->
+    <section class="panel explorer-panel" id="explorer-anchor">
+      <div class="panel-header">
+        <div>
+          <h2 data-i18n="explorerHeading">Bilingual Corpus Explorer</h2>
+          <p class="viz-desc" id="result-summary">Showing 550 of 550 entries</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group search-group">
+          <label for="search-input" data-i18n="labelSearch">Search English or HK Title</label>
+          <input type="text" id="search-input" placeholder="e.g., Barbie, Roman Holiday, 金枝玉葉, 007..." />
+        </div>
+        <div class="filter-group">
+          <label for="filter-category" data-i18n="labelCategory">Strategy</label>
+          <select id="filter-category">
+            <option value="ALL" data-i18n="optAllStrategies">All Strategies (550)</option>
+            <option value="Adaptation / Free Translation">Adaptation / Free Translation (388)</option>
+            <option value="Hybrid / Partial Translation">Hybrid / Partial Translation (94)</option>
+            <option value="Literal Translation">Literal Translation (58)</option>
+            <option value="Transliteration">Transliteration (10)</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-decade" data-i18n="labelDecade">Decade</label>
+          <select id="filter-decade">
+            <option value="ALL" data-i18n="optAllDecades">All Decades (1950s–2020s)</option>
+            <option value="1950s">1950s</option>
+            <option value="1960s">1960s</option>
+            <option value="1970s">1970s</option>
+            <option value="1980s">1980s</option>
+            <option value="1990s">1990s</option>
+            <option value="2000s">2000s</option>
+            <option value="2010s">2010s</option>
+            <option value="2020s">2020s</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-subset" data-i18n="labelSubset">Subset / Verification</label>
+          <select id="filter-subset">
+            <option value="ALL" data-i18n="optAllSubsets">All Entries (550)</option>
+            <option value="FAMOUS" data-i18n="optFamous">Famous Examples (IDs 501–550)</option>
+            <option value="BASELINE" data-i18n="optBaseline">Archive Baseline (IDs 1–500)</option>
+            <option value="CHECKED" data-i18n="optChecked">Human Checked Only (61)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="corpus-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th data-i18n="colYear">Year</th>
+              <th data-i18n="colSource">Source Title (EN)</th>
+              <th data-i18n="colTarget">Hong Kong Title (繁中)</th>
+              <th data-i18n="colStrategy">Translation Strategy</th>
+              <th data-i18n="colStatus">Tags & Source</th>
+            </tr>
+          </thead>
+          <tbody id="corpus-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="pagination-bar" id="pagination-bar"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footerText">
+        2026R1 Translation Technology in the Age of AI · Primary data sampled from the Play It Again archive (playitagain.info) and human-audited for bilingual corpus research.
+      </p>
+    </div>
+  </footer>
+
+  <div id="d3-tooltip" class="d3-tooltip" style="opacity: 0;"></div>
+  <script src="corpus-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
